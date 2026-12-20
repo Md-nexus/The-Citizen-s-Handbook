@@ -8,7 +8,7 @@ Thank you for helping. This project handles legal information that people may re
 2. Check [`decisions.md`](decisions.md). Items marked `PROPOSED` or `OPEN` are not settled. Raise them in an issue rather than building on them.
 3. Look at [`task-registry.md`](task-registry.md) to see what exists and who holds it. Please do not duplicate a task that is already `Assigned` or `In Progress`.
 
-> **Licence note.** The project licence has not been chosen yet (see `decisions.md` §12). Until it is, please prefer **issues, corrections, research leads, and review comments** over large code or content pull requests. Small documentation fixes are fine.
+> **Licensing.** Code is licensed under Apache-2.0 and project-written documentation and content under CC BY 4.0 (see [`LICENSING.md`](LICENSING.md)). By submitting a contribution you confirm that you wrote it or have the right to submit it, and you agree that it is licensed that way. Do not submit third-party legal documents, media, or code that you cannot license.
 
 ## Ways to contribute
 

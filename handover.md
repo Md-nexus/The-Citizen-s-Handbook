@@ -4,6 +4,20 @@
 
 ---
 
+### 2026-12-20 — Claude (AI agent) — T-011 (licensing and standing rules)
+
+- **Work completed:** Added `LICENSE` (Apache-2.0), `LICENSE-CONTENT` (CC BY 4.0), and `LICENSING.md`. Updated `README.md` (Licence section, repository guide) and `CONTRIBUTING.md` (licensing note) and the PR template. Recorded D-083 (licensing) and D-084 (standing push approval and GitHub-docs upkeep) in `decisions.md` §14 and marked the licence questions in §12 as decided or partly decided. Rewrote `AGENTS.md` §5.2, added §5.3, and updated §3, §6, §8. Aligned `Master prompt.md` §22. Updated the `CLAUDE.md` and `GEMINI.md` pointers and added pointers for Cursor, Cline, Windsurf, Aider, and Copilot. Added the new licence files to the CI required-files check. Added T-012.
+- **Files created or modified:** created `LICENSE`, `LICENSE-CONTENT`, `LICENSING.md`, `.cursor/rules/project.mdc`, `.clinerules`, `.windsurfrules`, `.aider.conf.yml`, `.github/copilot-instructions.md`. Modified `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `README.md`, `CONTRIBUTING.md`, `.github/PULL_REQUEST_TEMPLATE.md`, `.github/workflows/repo-checks.yml`, `decisions.md`, `project-bible.md`, `Master prompt.md`, `task-registry.md`, `changelog.md`, `handover.md`.
+- **Decisions made / proposals raised:** D-083 `DECIDED`: Apache-2.0 for code, CC BY 4.0 for project-written content, no relicensing of third-party legal documents, media and model weights per item. The owner asked for an open-source licence; the specific licences were **selected by the agent**, so the owner should confirm or change them. D-084 `DECIDED`: standing approval to push verified work to `origin/main`, plus the duty to keep GitHub-facing documents current. It replaces the branch and push-on-request parts of D-081.
+- **Assumptions:** Apache-2.0 and CC BY 4.0 fit an open civic project that wants wide reuse. Copyright holder is stated as "The Citizen's Handbook contributors". The standing approval covers `origin/main` only.
+- **Tests performed and results:** Compared `LICENSE` and `LICENSE-CONTENT` with the canonical texts fetched from apache.org and creativecommons.org: word-for-word identical (only line wrapping and blank lines differ). Ran the CI checks locally: required files present, relative Markdown links resolve, no AI attribution in unpushed commits, workflow YAML parses, `git diff --check` clean. **Not tested:** rendering of the `decisions.md` tables in a Markdown viewer, and the GitHub licence-detection badge (check the repository sidebar after pushing).
+- **Known issues:** CC BY 4.0 allows commercial reuse and adaptation of the project's content with credit. If the owner wants a share-alike or non-commercial term, that is a change to D-083. The legal content is unverified, and CC BY does not make it reviewed. The licensing scheme has not had legal review (T-012).
+- **Outstanding work:** Owner to confirm D-083 and D-084 (and the still-`PROPOSED` D-081 and D-082). T-012 legal review. Optional dedicated conduct and security contact.
+- **Blockers / questions for the owner:** Confirm Apache-2.0 plus CC BY 4.0, or choose different licences (for example CC BY-SA 4.0 for content).
+- **Recommended next steps:** Define acceptance criteria for T-002 to T-004 so they can move to `Ready`.
+
+---
+
 ### 2026-12-20 — Claude (AI agent) — T-011 (public repository preparation)
 
 - **Work completed:** Created `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `.github/` (4 issue forms, issue config, PR template, CODEOWNERS, `repo-checks` workflow and its two scripts), `.gitignore`, `.gitattributes`, `.editorconfig`. Updated `AGENTS.md` (file table), `task-registry.md`, `changelog.md`.

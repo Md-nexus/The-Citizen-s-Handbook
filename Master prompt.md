@@ -733,7 +733,7 @@ Agents must not:
 - Add "Generated with" or similar attribution to commit messages, pull requests, issues, comments, tags, release notes, or file headers.
 - Change the configured git identity, or override commit authorship.
 
-Agents must push only when the owner explicitly asks them to, only to the branch and remote the owner names, and never by force or by rewriting published history.
+Agents push only as `AGENTS.md` §5.2 allows. Under the owner's standing approval (D-084), an agent may push verified, completed work to `origin/main`. It must never push by force or rewrite published history, and the owner can withdraw the approval at any time. Agents also keep the GitHub-facing documents current (`AGENTS.md` §5.3).
 
 Where practical, enforce these rules mechanically (for example with commit and push hooks) rather than relying on instructions alone. Agents must not bypass or disable such enforcement.
 

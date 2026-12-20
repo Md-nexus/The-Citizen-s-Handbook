@@ -2,7 +2,7 @@
 
 > **Audience:** every AI agent (Claude, Gemini, GPT/Codex, Copilot, Cursor, Aider, local models, or any other) and every human contributor.
 > **Project:** The Citizen's Handbook — an open-source, offline-first Nigerian civic-rights and legal-literacy platform.
-> **Status:** Canonical agent entry point. Tool-specific files (`CLAUDE.md`, `GEMINI.md`, etc.) only point here. Do not copy these rules into them.
+> **Status:** Canonical agent entry point. Tool-specific files (`CLAUDE.md`, `GEMINI.md`, `.cursor/`, `.clinerules`, etc.) only point here. Do not copy these rules into them.
 > **Change rule:** Only the project owner approves changes to this file.
 
 You may be working with no memory of earlier sessions and no access to earlier chats. This file and the files it names are the project's memory. Follow them so that your work is safe, compatible, and does not break what already exists.
@@ -50,7 +50,7 @@ The authoritative list is `project-bible.md` §0.1. If this summary and the bibl
 - **Answer first, concisely, safely.** Never advise physical resistance or escalation.
 - **Offline-first, free, no mandatory account, no default upload** of questions, recordings, or locations.
 - **No real personal incident data** in fixtures, tests, logs, or examples.
-- **Respect licensing.** Public availability is not permission to redistribute (see `project-bible.md` §13.6 and §20.1).
+- **Respect licensing.** Public availability is not permission to redistribute (see `project-bible.md` §13.6 and §20.1). Code is Apache-2.0 and project-written content is CC BY 4.0; third-party legal documents are **not** relicensed. `LICENSING.md` is the reference (D-083).
 
 ## 4. Change safety — how not to break things
 
@@ -85,13 +85,51 @@ All commits and pushes belong to the project owner's identity. They must not car
 - **Activate the hooks once per clone:** `git config core.hooksPath .githooks`
 - Never bypass or disable the hooks (`--no-verify`, changing `core.hooksPath`, editing `.githooks/`). If a hook blocks you, fix the cause or tell the owner.
 
-### 5.2 Branches, commits, and pushes
+### 5.2 Commits and pushes (standing approval)
 
-- Do your work on a branch named `task/<TASK-ID>-<short-slug>`. Commit to `main` only if the owner explicitly says to.
-- Stage specific files by name. Do not run a blanket `git add -A` that could sweep in unrelated changes. Review `git diff --staged` before every commit.
-- **Push only when the owner explicitly asks in the current session**, and only to the branch and remote they name. If they have not, commit locally and say so.
-- Never force-push. Never rewrite published history. Never delete remote branches or tags. Never change remote configuration.
-- The owner reviews and merges. You do not merge your own work into `main`.
+**Standing approval (D-084, 2026-12-20).** The owner has given every agent standing approval to commit to `main` and push to `origin/main` once the work is complete and verified. You do not need to ask each time. This approval covers `origin/main` only. It does **not** cover other remotes or branches, tags, releases, GitHub settings, or anything destructive.
+
+Conditions for every push:
+
+1. **The work is complete and verified.** Its acceptance criteria are met and the checks below pass. Do not push half-finished or untested work to `main`. If the work is exploratory, risky, or large, use a branch named `task/<TASK-ID>-<short-slug>` and tell the owner.
+2. **Run the local checks first** (the same ones CI runs):
+   - Required files exist (the list is in `.github/workflows/repo-checks.yml`).
+   - `python3 .github/scripts/check-links.py` (relative Markdown links resolve).
+   - `bash .github/scripts/check-commits.sh origin/main..HEAD` (no AI attribution in commits).
+3. **Commit hygiene.** Stage specific files by name. Do not run a blanket `git add -A` that could sweep in unrelated changes. Review `git diff --staged` before every commit. One logical change per commit.
+4. **Public docs are current** (see §5.3).
+5. **After pushing, confirm CI passes** on GitHub (`gh run list --limit 1` or the Actions tab). If it fails, fix it with a new commit, or tell the owner if you cannot.
+6. **Report** what you pushed (commit hashes) and the CI result in your final message and in `handover.md`.
+
+Still forbidden, with or without approval:
+
+- Force-pushing, rewriting published history, deleting remote branches or tags, or changing remote configuration.
+- Pushing commits that fail the checks or carry attribution (see §5.1).
+- Pushing when `git status` shows changes you did not make. Stop and tell the owner instead.
+- Changing GitHub repository settings, branch protection, secrets, or collaborators.
+
+If the owner tells you in the current session **not** to push, or to wait for review, that instruction overrides this standing approval.
+
+### 5.3 Keep the GitHub-facing documents up to date
+
+The repository's public face is part of the project. Treat these files as living documents and update them **in the same change** whenever your work makes them inaccurate or incomplete:
+
+| File | Update it when… |
+| --- | --- |
+| `README.md` | The project status or phase, capabilities, repository layout, setup steps, licence, or links change. |
+| `CONTRIBUTING.md` | The contribution workflow, task process, review rules, tooling, or licensing of contributions change. |
+| `CODE_OF_CONDUCT.md` | Conduct rules or the reporting route change. |
+| `SECURITY.md` | The reporting route, supported versions, or the security model changes. |
+| `LICENSING.md`, `LICENSE`, `LICENSE-CONTENT` | A licensing decision changes or a new kind of asset is added. Never retype licence text from memory; copy the canonical text. |
+| `.github/` (issue forms, PR template, `CODEOWNERS`, workflows, scripts) | A policy, required file, or process they describe changes. |
+
+Rules:
+
+- Keep them accurate. Do not describe planned features as existing. Do not overstate legal accuracy or review status.
+- Keep them consistent with `decisions.md`. If a document and a `DECIDED` item disagree, fix the document or flag the conflict.
+- Keep edits minimal and in the existing style. Do not rewrite a policy wholesale. Policy-level changes (for example, conduct rules or the licensing scheme) need the owner's instruction first.
+- If you add, rename, or remove a root file or directory, update the repository guide in `README.md` and the file table in §8 below.
+- Record meaningful changes in `changelog.md`.
 
 ## 6. Session end checklist
 
@@ -101,7 +139,8 @@ Before you stop, in the same working tree:
 2. Add a line to `changelog.md` for any meaningful change.
 3. Add an entry to the top of `handover.md` (template below).
 4. If you changed a contract, schema, or decision, update the documents that describe it, and add or supersede a decision ID in `decisions.md`.
-5. Run `git status`. Leave the tree in a state you can describe exactly. Tell the owner what to review and what you did **not** do.
+5. Check the GitHub-facing documents (§5.3) and update any your work made stale.
+6. Run `git status`. Leave the tree in a state you can describe exactly. Tell the owner what to review and what you did **not** do.
 
 ## 7. Handover entry template
 
@@ -134,6 +173,7 @@ Copy this into `handover.md` (newest entry at the top). Keep completed, proposed
 | `changelog.md` | Meaningful project changes. |
 | `README.md` | Public description of the project, status, and repository guide. |
 | `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` | Public contribution, conduct, and vulnerability-reporting policies. |
+| `LICENSING.md`, `LICENSE`, `LICENSE-CONTENT` | Which licence covers what (see D-083); Apache-2.0 for code; CC BY 4.0 for project-written content. |
 | `.github/` | Issue forms, pull-request template, CODEOWNERS, and CI checks (`repo-checks.yml`). |
 | `.githooks/` | Commit and push guards (see §5.1). |
-| `CLAUDE.md`, `GEMINI.md` | Pointers to this file for tools that look for those names. |
+| `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/project.mdc`, `.clinerules`, `.windsurfrules`, `.aider.conf.yml`, `.github/copilot-instructions.md` | Pointers to this file for tools that look for those names. Keep them as pointers only. |

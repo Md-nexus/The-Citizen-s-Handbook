@@ -2,6 +2,15 @@
 
 > Meaningful changes to the project, newest first. Add an entry whenever you change documents, contracts, schemas, code, or governance. Do not rewrite earlier entries.
 
+## 2026-12-20 (licensing and standing rules)
+
+- Added open-source licensing (D-083): `LICENSE` (Apache License 2.0, for source code), `LICENSE-CONTENT` (CC BY 4.0, for project-written documentation and content), and `LICENSING.md` (which licence covers which material). Both licence texts are the canonical published texts, not retyped. Third-party legal documents are explicitly **not** relicensed.
+- Replaced every "licence not yet chosen" statement in `README.md` and `CONTRIBUTING.md`; added a licensing line to the pull-request template; marked the licence questions in `decisions.md` §12 as decided or partly decided; added a status note to `project-bible.md` §20.1 and listed the new files in its repository structure.
+- Added D-084 (standing push approval and GitHub-docs upkeep) and D-083 to `decisions.md` §14. Rewrote `AGENTS.md` §5.2 (standing approval, conditions, local checks, CI confirmation), added §5.3 (keep `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `LICENSING.md`, and `.github/` current), and updated §3, §6, and §8. Updated the push sentence in `Master prompt.md` §22 to match.
+- Updated the agent pointer files (`CLAUDE.md`, `GEMINI.md`) and added pointers for other tools: `.cursor/rules/project.mdc`, `.clinerules`, `.windsurfrules`, `.aider.conf.yml`, and `.github/copilot-instructions.md`.
+- Added `LICENSE`, `LICENSE-CONTENT`, and `LICENSING.md` to the CI required-files check.
+- Added T-012 (legal review of the licensing scheme and of redistribution rights).
+
 ## 2026-12-20 (repository preparation)
 
 - Added `README.md`: purpose, planned capabilities (clearly marked as planned), principles, phase status, repository guide, how to help, legal notice, and licence status.

@@ -714,9 +714,13 @@ them into decisions.
 ### Governance and public adoption
 
 -   Which legal entity or stewardship structure should hold the project?
--   Which open-source licence should apply to the code?
+-   Which open-source licence should apply to the code? *Decided:
+    Apache-2.0 (D-083).*
 -   Which data and content licences are suitable for the legal corpus
-    and media?
+    and media? *Partly decided (D-083): CC BY 4.0 for project-written
+    content, and third-party legal documents are not relicensed. Whether
+    and how legal data and media may be redistributed is still open
+    (T-012).*
 -   Who can approve legal database releases?
 -   What volunteer verification and conflict-of-interest rules are
     required?
@@ -745,7 +749,7 @@ clearly labelled, reversible implementation recommendation.
 
 ## 14. Repository and agent governance
 
-Recorded 2026-12-20. Decision owner: founder. Affected documents: `AGENTS.md`, `Master prompt.md` (§21–22), `project-bible.md` (§0.2, §20), `.githooks/`, `.claude/settings.json`.
+Recorded 2026-12-20. Decision owner: founder. Affected documents: `AGENTS.md`, `Master prompt.md` (§21–22), `project-bible.md` (§0.2, §20), `.githooks/`, `.claude/settings.json`, `LICENSING.md`, `LICENSE`, `LICENSE-CONTENT`.
 
   ------------------------------------------------------------------------------
   ID                Decision                Status            Rationale
@@ -792,4 +796,45 @@ Recorded 2026-12-20. Decision owner: founder. Affected documents: `AGENTS.md`, `
                     only for well-known                       
                     root files such as                        
                     `AGENTS.md`.                              
+
+  D-083             Licence the project     DECIDED           The owner asked
+                    openly: source code                       for an open-source
+                    under Apache-2.0                          licence on
+                    (`LICENSE`);                              2026-12-20. The
+                    project-written                           agent selected
+                    documentation and                         these licences
+                    content under CC BY 4.0                   under that
+                    (`LICENSE-CONTENT`).                      instruction, so
+                    Third-party legal                         the owner may
+                    documents are not                         change them.
+                    relicensed. Media and                     Apache-2.0 adds a
+                    model weights are                         patent grant; CC
+                    decided per item.                         BY 4.0 allows wide
+                    Details in                                reuse with credit.
+                    `LICENSING.md`.                           A lawyer should
+                                                              review the scheme
+                                                              and redistribution
+                                                              rights (T-012).
+
+  D-084             Standing approval:      DECIDED           Owner instruction,
+                    agents may commit to                      2026-12-20. Keeps
+                    `main` and push to                        the public
+                    `origin/main` once work                   repository
+                    is complete and                           accurate without a
+                    verified, then confirm                    request for every
+                    CI. Agents keep                           push, and keeps
+                    GitHub-facing documents                   destructive
+                    (`README.md`,                             actions off
+                    `CONTRIBUTING.md`,                        limits. See
+                    `CODE_OF_CONDUCT.md`,                     `AGENTS.md` §5.2
+                    `SECURITY.md`,                            and §5.3.
+                    `LICENSING.md`,
+                    `.github/`) current.
+                    Force-pushes and
+                    changes to settings,
+                    tags, or other branches
+                    stay forbidden.
+                    Replaces the branch and
+                    push-on-request parts
+                    of D-081.
   ------------------------------------------------------------------------------

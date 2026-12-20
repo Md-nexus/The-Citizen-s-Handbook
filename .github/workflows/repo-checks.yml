@@ -21,6 +21,7 @@ jobs:
         run: |
           missing=0
           for f in README.md AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md \
+                   LICENSE LICENSE-CONTENT LICENSING.md \
                    project-bible.md decisions.md idea.md task-registry.md handover.md changelog.md; do
             if [ ! -f "$f" ]; then echo "Missing required file: $f"; missing=1; fi
           done

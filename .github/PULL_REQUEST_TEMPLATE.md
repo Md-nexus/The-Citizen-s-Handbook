@@ -30,6 +30,7 @@ Task / issue:
 - [ ] The content is labelled **unverified** unless a qualified reviewer has approved it
 - [ ] No foreign legal standard is presented as Nigerian law
 - [ ] Licence or redistribution permission for any third-party material is confirmed
+- [ ] I wrote this, or have the right to submit it under the licences in [`LICENSING.md`](../LICENSING.md)
 
 ## How I verified this
 

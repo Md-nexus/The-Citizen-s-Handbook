@@ -1526,6 +1526,8 @@ Suggested repository structure:
 the-citizens-handbook/
 ├── README.md
 ├── LICENSE
+├── LICENSE-CONTENT
+├── LICENSING.md
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
@@ -1602,6 +1604,12 @@ Choose separate licences or terms for:
 Do not assume one open-source licence covers every asset. Have the
 project obtain appropriate legal review before publishing third-party
 material.
+
+**Status (2026-12-20):** Code is Apache-2.0 and project-written
+content is CC BY 4.0. Third-party legal documents are not relicensed.
+Media and model weights are decided per item. See D-083 and
+`LICENSING.md`. Legal review of redistribution rights is tracked as
+T-012.
 
 ------------------------------------------------------------------------
 

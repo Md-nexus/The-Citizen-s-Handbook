@@ -97,6 +97,7 @@ The live task list is [`task-registry.md`](task-registry.md), and session notes 
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to take part. |
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Expected behaviour. |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability. |
+| [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSE-CONTENT`](LICENSE-CONTENT) | Which licence covers what, and the licence texts. |
 | [`.github/`](.github) | Issue forms, pull-request template, and repository checks. |
 | [`.githooks/`](.githooks) | Commit and push guards (see [Working with AI agents](#working-with-ai-agents)). |
 
@@ -134,7 +135,14 @@ No endorsement, partnership, or participation by any person, agency, or institut
 
 ## Licence
 
-**Not yet chosen.** The licences for code, documentation, legal-data compilations, third-party legal documents, and media are open decisions (see [`decisions.md`](decisions.md) §12). Until a licence is added, no licence is granted over the contents of this repository, and public availability does not by itself grant redistribution rights.
+The Citizen's Handbook is open source. Different kinds of material need different licences, and [`LICENSING.md`](LICENSING.md) is the full guide.
+
+- **Source code:** [Apache License 2.0](LICENSE).
+- **Documentation and original content** written by the project (guides, Quick Rights Cards, project documents): [Creative Commons Attribution 4.0 International](LICENSE-CONTENT) (CC BY 4.0).
+- **Third-party legal documents** (legislation, gazettes, judgments, official publications): **not relicensed**. Each keeps its own status and terms, and public availability does not by itself grant redistribution rights.
+- **Media and AI model weights:** decided per item and recorded in its metadata.
+
+This licensing scheme has not yet been reviewed by a lawyer (see [`LICENSING.md`](LICENSING.md)). The decision is recorded as D-083 in [`decisions.md`](decisions.md).
 
 ## Independence
 
