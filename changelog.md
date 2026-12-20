@@ -2,6 +2,10 @@
 
 > Meaningful changes to the project, newest first. Add an entry whenever you change documents, contracts, schemas, code, or governance. Do not rewrite earlier entries.
 
+## 2026-12-20 (owner confirmations)
+
+- Recorded the founder's confirmation of D-083 (licences) and T-012 (legal review), and approved D-081 (now `DECIDED`; where it differs from D-084, D-084 prevails). D-082 remains `PROPOSED`.
+
 ## 2026-12-20 (licensing and standing rules)
 
 - Added open-source licensing (D-083): `LICENSE` (Apache License 2.0, for source code), `LICENSE-CONTENT` (CC BY 4.0, for project-written documentation and content), and `LICENSING.md` (which licence covers which material). Both licence texts are the canonical published texts, not retyped. Third-party legal documents are explicitly **not** relicensed.

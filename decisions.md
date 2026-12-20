@@ -775,7 +775,7 @@ Recorded 2026-12-20. Decision owner: founder. Affected documents: `AGENTS.md`, `
                     or other repository                       settings.
                     text.
 
-  D-081             Agents work on task     PROPOSED          Keeps `main`
+  D-081             Agents work on task     DECIDED           Keeps `main`
                     branches                                  protected and
                     (`task/<ID>-<slug>`),                     keeps the owner in
                     push only when the                        control of
@@ -838,3 +838,5 @@ Recorded 2026-12-20. Decision owner: founder. Affected documents: `AGENTS.md`, `
                     push-on-request parts
                     of D-081.
   ------------------------------------------------------------------------------
+
+**Owner confirmations, 2026-12-20.** The founder confirmed the licence choice in D-083 (Apache-2.0 for code, CC BY 4.0 for content) and the legal-review step (T-012). The founder approved D-081. Where D-081 and D-084 differ (task branches and pushing only on request), D-084 prevails, as it states. D-082 (file naming) is still `PROPOSED`.

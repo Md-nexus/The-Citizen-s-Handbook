@@ -4,6 +4,20 @@
 
 ---
 
+### 2026-12-20 — Claude (AI agent) — T-011 (owner confirmations)
+
+- **Work completed:** Recorded the owner's confirmations in `decisions.md` §14 (note under the table), set D-081 to `DECIDED`, and updated `task-registry.md` and `changelog.md`. Licensing and standing rules were pushed earlier (`dbbc41a`, CI passed).
+- **Files created or modified:** `decisions.md`, `task-registry.md`, `changelog.md`, `handover.md`.
+- **Decisions made / proposals raised:** Owner confirmed D-083 and T-012, and approved D-081. D-081 and D-084 overlap on task branches and push-on-request. This entry treats D-084 as prevailing, as D-084 states. The owner has not yet said whether they want task branches back for some work. D-082 is still `PROPOSED`.
+- **Assumptions:** The owner's dictated "DO81" meant D-081.
+- **Tests performed and results:** Local repository checks run before the commit; see the next push's CI result.
+- **Known issues:** None new.
+- **Outstanding work:** Phase 0 tasks T-002 to T-004 still need acceptance criteria before they can move to `Ready`.
+- **Blockers / questions for the owner:** Which Phase 0 task to start first, and whether to approve the acceptance criteria proposed in chat.
+- **Recommended next steps:** Define acceptance criteria for T-002, T-003 and T-004, then start the one the owner picks.
+
+---
+
 ### 2026-12-20 — Claude (AI agent) — T-011 (licensing and standing rules)
 
 - **Work completed:** Added `LICENSE` (Apache-2.0), `LICENSE-CONTENT` (CC BY 4.0), and `LICENSING.md`. Updated `README.md` (Licence section, repository guide) and `CONTRIBUTING.md` (licensing note) and the PR template. Recorded D-083 (licensing) and D-084 (standing push approval and GitHub-docs upkeep) in `decisions.md` §14 and marked the licence questions in §12 as decided or partly decided. Rewrote `AGENTS.md` §5.2, added §5.3, and updated §3, §6, §8. Aligned `Master prompt.md` §22. Updated the `CLAUDE.md` and `GEMINI.md` pointers and added pointers for Cursor, Cline, Windsurf, Aider, and Copilot. Added the new licence files to the CI required-files check. Added T-012.
