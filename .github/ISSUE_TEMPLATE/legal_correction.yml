@@ -1,0 +1,58 @@
+name: Legal correction
+description: Report an incorrect citation, outdated law, missing amendment, wrong case summary, misleading video, or broken source link.
+title: "[Legal correction] "
+labels: ["legal-correction", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Corrections are triaged, reviewed by a qualified reviewer, documented, and released. Please cite a primary source where you can, and do not include personal incident details.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem is it?
+      options:
+        - Wrong citation
+        - Outdated law
+        - Missing amendment or repeal
+        - Incorrect case summary
+        - Misstated legal principle
+        - Case status or subsequent history is wrong
+        - Misleading video or media
+        - Broken source link
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where is it?
+      description: File and section, document title, or link.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+      description: Explain what is incorrect and what you believe is correct.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Supporting source
+      description: Official legislation, gazette, judgment (court, suit or appeal number, date), or other primary source, with a link if possible.
+    validations:
+      required: true
+  - type: textarea
+    id: checked
+    attributes:
+      label: What you checked and did not check
+      description: For example, whether you checked later amendments or appeals.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: This report contains no real personal incident data or other people's private information.
+          required: true

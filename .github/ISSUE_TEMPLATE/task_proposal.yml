@@ -1,0 +1,37 @@
+name: Task or improvement proposal
+description: Propose a well-defined piece of work, or an improvement to the project.
+title: "[Proposal] "
+labels: ["proposal", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals are not decisions. Please check `decisions.md` first. Items marked `PROPOSED` or `OPEN` are still undecided.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this address, and for whom?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should be done?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How will we know it is done and correct?
+  - type: textarea
+    id: affects
+    attributes:
+      label: What it affects
+      description: Documents, decisions, shared interfaces, or other contributors' work.

@@ -1,0 +1,47 @@
+name: Suggest a legal source
+description: Propose legislation, a judgment, an official guide, or a repository of primary sources.
+title: "[Source] "
+labels: ["source", "needs-triage"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: Source type
+      options:
+        - Constitution or Act of the National Assembly
+        - State law
+        - Regulation or subsidiary legislation
+        - Court judgment
+        - Official policy, circular, or guidance
+        - Repository or database of primary sources
+        - Educational media
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title or case name
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link to the original
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Issuing authority or court, jurisdiction (federal or state), identifier (Act or suit number), and relevant dates, as far as you know.
+  - type: textarea
+    id: relevance
+    attributes:
+      label: Why is it relevant?
+      description: Which agency, power, or situation does it relate to?
+  - type: textarea
+    id: rights
+    attributes:
+      label: Licence or reuse status
+      description: If you know whether it may be redistributed, say so. Public availability is not permission to redistribute.

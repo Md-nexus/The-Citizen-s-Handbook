@@ -1,0 +1,46 @@
+name: Repository checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Core project files are present
+        run: |
+          missing=0
+          for f in README.md AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md \
+                   project-bible.md decisions.md idea.md task-registry.md handover.md changelog.md; do
+            if [ ! -f "$f" ]; then echo "Missing required file: $f"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Relative Markdown links resolve
+        run: python3 .github/scripts/check-links.py
+
+      - name: No AI attribution in commits
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            bash .github/scripts/check-commits.sh "$PR_BASE..$PR_HEAD"
+          elif [ "$PUSH_BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            bash .github/scripts/check-commits.sh "$PUSH_AFTER"
+          else
+            bash .github/scripts/check-commits.sh "$PUSH_BEFORE..$PUSH_AFTER"
+          fi

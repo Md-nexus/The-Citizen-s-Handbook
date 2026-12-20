@@ -1,0 +1,81 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# Local agent/tool state (shared .claude/settings.json IS tracked)
+.claude/settings.local.json
+.claude/*.local.*
+
+# Secrets and local configuration - never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+secrets/
+credentials*.json
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+*.g.dart.bak
+coverage/
+
+# Android
+*.apk
+*.aab
+local.properties
+.gradle/
+captures/
+.cxx/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+
+# Node
+node_modules/
+
+# Local models and large generated artefacts (distribute via releases, not git)
+*.gguf
+*.ggml
+*.safetensors
+*.onnx
+*.tflite
+*.bin.model
+*.sqlite
+*.sqlite3
+*.db
+
+# Raw downloaded source material and personal data - keep out of git unless licence-cleared and reviewed
+raw-downloads/
+scratch/
+tmp/
+incident-data/
+recordings/
