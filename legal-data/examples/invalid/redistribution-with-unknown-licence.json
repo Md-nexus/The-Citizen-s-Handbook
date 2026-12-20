@@ -1,0 +1,19 @@
+{
+  "expect_failure_reason": "unknown reuse status forbids redistribution",
+  "record": {
+    "schema_version": "0.1.0",
+    "example_only": true,
+    "record_type": "source_record",
+    "source_id": "example-source-act-001",
+    "source_category": "act",
+    "title": "EXAMPLE ONLY: Placeholder Act (fictional)",
+    "issuing_authority": "Example Authority (fictional)",
+    "source_url": "https://example.invalid/placeholder-act.pdf",
+    "retrieved_at": "2026-01-01T00:00:00Z",
+    "source_file_hash": "62fb1c0346777abf62df52e3e5a908875e0fe6ac46a24915bd51f0dac77b4ee0",
+    "licence_or_reuse_status": "unknown",
+    "redistribution_allowed": true,
+    "review_status": "extracted",
+    "notes": "Fictional fixture. Not a real source."
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://md-nexus.github.io/The-Citizen-s-Handbook/schema/legal-rule.schema.json",
+  "title": "LegalRule",
+  "description": "A structured rule with conditions, limits, and exceptions (project-bible.md section 9.4). Every rule must cite supporting authority. AI-drafted rules are never promoted without a named human reviewer.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "record_type": {
+      "const": "legal_rule"
+    },
+    "example_only": {
+      "$ref": "common.schema.json#/$defs/example_only"
+    },
+    "rule_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "rule_title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "topic": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "agency_id": {
+      "$ref": "common.schema.json#/$defs/id",
+      "description": "Agency record ID. Agency records are not modelled yet (see legal-data/README.md)."
+    },
+    "action": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "jurisdiction": {
+      "$ref": "common.schema.json#/$defs/jurisdiction"
+    },
+    "rule_statement": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "conditions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      }
+    },
+    "required_facts": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      }
+    },
+    "supporting_source_ids": {
+      "$ref": "common.schema.json#/$defs/id_list_nonempty",
+      "description": "IDs of LegalProvision or CasePassage records that support the rule."
+    },
+    "contrary_source_ids": {
+      "$ref": "common.schema.json#/$defs/id_list",
+      "description": "IDs of LegalProvision or CasePassage records that cut against the rule."
+    },
+    "effective_from": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "effective_to": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "origin": {
+      "enum": [
+        "human_drafted",
+        "ai_drafted",
+        "imported"
+      ],
+      "description": "How the draft was produced. Origin never substitutes for review."
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "review_status": {
+      "$ref": "common.schema.json#/$defs/review_status"
+    },
+    "reviewed_by": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "reviewed_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "confidence_note": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "rule_id",
+    "rule_title",
+    "topic",
+    "jurisdiction",
+    "rule_statement",
+    "supporting_source_ids",
+    "origin",
+    "version",
+    "review_status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/reviewed_requires_reviewer"
+    }
+  ]
+}

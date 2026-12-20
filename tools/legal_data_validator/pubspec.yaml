@@ -1,0 +1,13 @@
+name: legal_data_validator
+description: Validates The Citizen's Handbook legal-data schemas, example records, and cross-references.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  json_schema: ^5.2.0
+
+dev_dependencies:
+  test: ^1.25.0

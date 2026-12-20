@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://md-nexus.github.io/The-Citizen-s-Handbook/schema/legal-provision.schema.json",
+  "title": "LegalProvision",
+  "description": "A section, subsection, paragraph, schedule, or article of a LegalDocument, stored as a structured unit with a stable ID and a parent link (project-bible.md section 9.2).",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "record_type": {
+      "const": "legal_provision"
+    },
+    "example_only": {
+      "$ref": "common.schema.json#/$defs/example_only"
+    },
+    "provision_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "document_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "parent_provision_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "provision_type": {
+      "enum": [
+        "part",
+        "chapter",
+        "section",
+        "subsection",
+        "paragraph",
+        "subparagraph",
+        "schedule",
+        "article"
+      ]
+    },
+    "number": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "heading": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "text": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Position among siblings."
+    },
+    "effective_from": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "effective_to": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "source_ids": {
+      "$ref": "common.schema.json#/$defs/id_list_nonempty"
+    },
+    "source_locator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Page or paragraph in the source where this text appears."
+    },
+    "review_status": {
+      "$ref": "common.schema.json#/$defs/review_status"
+    },
+    "reviewed_by": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "reviewed_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "provision_id",
+    "document_id",
+    "provision_type",
+    "number",
+    "text",
+    "order",
+    "source_ids",
+    "review_status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/reviewed_requires_reviewer"
+    }
+  ]
+}

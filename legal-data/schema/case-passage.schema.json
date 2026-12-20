@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://md-nexus.github.io/The-Citizen-s-Handbook/schema/case-passage.schema.json",
+  "title": "CasePassage",
+  "description": "A relevant paragraph or page excerpt from a judgment, with its locator, so that summaries are traceable (project-bible.md section 9.3). Keep excerpts short: judgments may be under copyright.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "record_type": {
+      "const": "case_passage"
+    },
+    "example_only": {
+      "$ref": "common.schema.json#/$defs/example_only"
+    },
+    "passage_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "case_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "locator": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "paragraph",
+            "page"
+          ]
+        },
+        "value": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "text": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "source_ids": {
+      "$ref": "common.schema.json#/$defs/id_list_nonempty"
+    },
+    "review_status": {
+      "$ref": "common.schema.json#/$defs/review_status"
+    },
+    "reviewed_by": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "reviewed_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "passage_id",
+    "case_id",
+    "locator",
+    "text",
+    "source_ids",
+    "review_status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/reviewed_requires_reviewer"
+    }
+  ]
+}

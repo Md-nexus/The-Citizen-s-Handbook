@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://md-nexus.github.io/The-Citizen-s-Handbook/schema/source-record.schema.json",
+  "title": "SourceRecord",
+  "description": "Provenance, retrieval, reuse status, and integrity information for one source document or file (project-bible.md section 17). Reuse status lives here, not on the records derived from the source.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "record_type": {
+      "const": "source_record"
+    },
+    "example_only": {
+      "$ref": "common.schema.json#/$defs/example_only"
+    },
+    "source_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "source_category": {
+      "enum": [
+        "constitution",
+        "act",
+        "state_law",
+        "regulation",
+        "court_judgment",
+        "official_guidance",
+        "reviewed_commentary",
+        "educational_media",
+        "community_submitted"
+      ],
+      "description": "project-bible.md section 9.1. Categories carry different legal force."
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "issuing_authority": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Where the source was obtained. Optional for print or offline sources."
+    },
+    "retrieved_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "source_file_hash": {
+      "$ref": "common.schema.json#/$defs/sha256"
+    },
+    "licence_or_reuse_status": {
+      "enum": [
+        "public_domain",
+        "open_licence",
+        "permission_granted",
+        "link_only",
+        "not_permitted",
+        "unknown"
+      ],
+      "description": "See LICENSING.md. unknown is the safe default."
+    },
+    "licence_notes": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "redistribution_allowed": {
+      "type": "boolean",
+      "description": "May the project copy this source into the repository or a release? Must be false unless the reuse status allows it."
+    },
+    "review_status": {
+      "$ref": "common.schema.json#/$defs/review_status"
+    },
+    "reviewed_by": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "reviewed_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "notes": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "source_id",
+    "source_category",
+    "title",
+    "licence_or_reuse_status",
+    "redistribution_allowed",
+    "review_status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/reviewed_requires_reviewer"
+    },
+    {
+      "description": "Anything past unprocessed must be traceable to a retrieval and a file hash.",
+      "if": {
+        "properties": {
+          "review_status": {
+            "not": {
+              "const": "unprocessed"
+            }
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "retrieved_at",
+          "source_file_hash"
+        ]
+      }
+    },
+    {
+      "description": "No redistribution unless the reuse status allows it.",
+      "if": {
+        "properties": {
+          "licence_or_reuse_status": {
+            "enum": [
+              "link_only",
+              "not_permitted",
+              "unknown"
+            ]
+          }
+        },
+        "required": [
+          "licence_or_reuse_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "redistribution_allowed": {
+            "const": false
+          }
+        }
+      }
+    }
+  ]
+}

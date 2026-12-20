@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://md-nexus.github.io/The-Citizen-s-Handbook/schema/content-release.schema.json",
+  "title": "ContentRelease",
+  "description": "A versioned legal-data package (project-bible.md section 9.6). Channel development may contain unverified content and must say so. Channel production may contain only approved, reviewed records (D-086).",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "record_type": {
+      "const": "content_release"
+    },
+    "example_only": {
+      "$ref": "common.schema.json#/$defs/example_only"
+    },
+    "release_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$|^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(\\.[0-9]+)?$",
+      "description": "Semantic version or date-based version (YYYY.MM.DD[.n])."
+    },
+    "channel": {
+      "enum": [
+        "development",
+        "production"
+      ]
+    },
+    "contains_unverified_content": {
+      "type": "boolean"
+    },
+    "released_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "source_manifest": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "source_file_hash": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          }
+        },
+        "required": [
+          "source_id",
+          "source_file_hash"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "record_type": {
+            "enum": [
+              "source_record",
+              "legal_document",
+              "legal_provision",
+              "court_case",
+              "case_passage",
+              "legal_rule"
+            ]
+          },
+          "record_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "record_sha256": {
+            "$ref": "common.schema.json#/$defs/sha256"
+          },
+          "review_status": {
+            "$ref": "common.schema.json#/$defs/review_status"
+          },
+          "review_ids": {
+            "$ref": "common.schema.json#/$defs/id_list"
+          }
+        },
+        "required": [
+          "record_type",
+          "record_id",
+          "record_sha256",
+          "review_status"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "changelog": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      }
+    },
+    "reviewer_approvals": {
+      "$ref": "common.schema.json#/$defs/id_list"
+    },
+    "known_gaps": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      }
+    },
+    "superseded_record_ids": {
+      "$ref": "common.schema.json#/$defs/id_list"
+    },
+    "last_legal_verification_date": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "integrity": {
+      "type": "object",
+      "properties": {
+        "algorithm": {
+          "const": "sha256"
+        },
+        "manifest_sha256": {
+          "$ref": "common.schema.json#/$defs/sha256"
+        }
+      },
+      "required": [
+        "algorithm",
+        "manifest_sha256"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "release_id",
+    "version",
+    "channel",
+    "contains_unverified_content",
+    "released_at",
+    "source_manifest",
+    "items",
+    "changelog",
+    "known_gaps",
+    "integrity"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "description": "A development release must declare that it holds unverified content and is never presented as reliable.",
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "development"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      },
+      "then": {
+        "properties": {
+          "contains_unverified_content": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "description": "A production release holds only approved records, each backed by review records, with no example fixtures, and a last verification date.",
+      "if": {
+        "properties": {
+          "channel": {
+            "const": "production"
+          }
+        },
+        "required": [
+          "channel"
+        ]
+      },
+      "then": {
+        "required": [
+          "last_legal_verification_date",
+          "reviewer_approvals"
+        ],
+        "properties": {
+          "example_only": false,
+          "contains_unverified_content": {
+            "const": false
+          },
+          "reviewer_approvals": {
+            "minItems": 1
+          },
+          "items": {
+            "minItems": 1,
+            "items": {
+              "required": [
+                "review_ids"
+              ],
+              "properties": {
+                "review_status": {
+                  "const": "approved_for_release"
+                },
+                "review_ids": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

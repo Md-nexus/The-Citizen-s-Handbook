@@ -21,7 +21,7 @@ jobs:
         run: |
           missing=0
           for f in README.md AGENTS.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md \
-                   LICENSE LICENSE-CONTENT LICENSING.md \
+                   LICENSE LICENSE-CONTENT LICENSING.md legal-data/README.md \
                    project-bible.md decisions.md idea.md task-registry.md handover.md changelog.md; do
             if [ ! -f "$f" ]; then echo "Missing required file: $f"; missing=1; fi
           done
@@ -45,3 +45,17 @@ jobs:
           else
             bash .github/scripts/check-commits.sh "$PUSH_BEFORE..$PUSH_AFTER"
           fi
+
+  legal-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+
+      - name: Legal-data schemas, examples, and tests
+        run: bash tools/legal_data_validator/run_tests.sh

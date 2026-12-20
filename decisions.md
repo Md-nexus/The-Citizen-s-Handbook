@@ -625,7 +625,7 @@ These are working technology preferences, not irreversible commitments.
   -----------------------------------------------------------------------
   Area                    Working direction       Status
   ----------------------- ----------------------- -----------------------
-  Mobile                  Flutter                 PROPOSED
+  Mobile                  Flutter                 DECIDED (D-085)
 
   Backend for optional    Python / FastAPI        PROPOSED
   online services                                 
@@ -837,6 +837,49 @@ Recorded 2026-12-20. Decision owner: founder. Affected documents: `AGENTS.md`, `
                     Replaces the branch and
                     push-on-request parts
                     of D-081.
+
+  D-085             The mobile app is built DECIDED           Owner instruction,
+                    in Flutter (Dart).                        2026-12-20. One
+                    Project tooling that                      toolchain for
+                    runs beside the app,                      contributors.
+                    such as data                              Supersedes the
+                    validators, should also                   Flutter row's
+                    be written in Dart                        `PROPOSED` status
+                    where practical.                          in §11. Other §11
+                                                              rows are
+                                                              unchanged.
+
+  D-086             Development proceeds    DECIDED           Owner instruction,
+                    before legal review.                      2026-12-20: build
+                    All legal content stays                   first; the public
+                    `unverified` and                          repository invites
+                    labelled as such until                    contributors and
+                    a qualified reviewer                      reviewers. Keeps
+                    approves it. Content                      the bible's rule
+                    releases have two                         that no unreviewed
+                    channels: `development`                   legal claim is
+                    (may contain unverified                   production-ready.
+                    content, never
+                    presented as reliable)
+                    and `production` (every
+                    item reviewed and
+                    approved). No
+                    production release
+                    without reviewer
+                    approval.
+
+  D-087             Legal-data contracts    PROPOSED          Language-neutral,
+                    are JSON Schema (draft                    so it does not
+                    2020-12) files in                         bind the storage
+                    `legal-data/schema/`,                     or backend choice,
+                    validated by a Dart                       and the Flutter
+                    tool in                                   app can consume
+                    `tools/legal_data_validator/`.                   it. Reversible.
+                    Records carry                             The owner should
+                    `schema_version` and                      confirm.
+                    `record_type`. Storage
+                    (for example SQLite) is
+                    not decided by this.
   ------------------------------------------------------------------------------
 
 **Owner confirmations, 2026-12-20.** The founder confirmed the licence choice in D-083 (Apache-2.0 for code, CC BY 4.0 for content) and the legal-review step (T-012). The founder approved D-081. Where D-081 and D-084 differ (task branches and pushing only on request), D-084 prevails, as it states. D-082 (file naming) is still `PROPOSED`.

@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "example_only": true,
+  "record_type": "review_record",
+  "review_id": "example-review-001",
+  "subject_type": "legal_provision",
+  "subject_id": "example-prov-001",
+  "reviewer_name": "Example Reviewer (fictional)",
+  "reviewer_qualification": "Fictional placeholder. Not a real reviewer.",
+  "decision": "changes_requested",
+  "reviewed_at": "2026-01-02T00:00:00Z",
+  "conflict_of_interest_declared": false,
+  "comments": "Fictional fixture."
+}

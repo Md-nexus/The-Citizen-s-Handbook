@@ -2,6 +2,13 @@
 
 > Meaningful changes to the project, newest first. Add an entry whenever you change documents, contracts, schemas, code, or governance. Do not rewrite earlier entries.
 
+## 2026-12-20 (legal-data schemas, T-003)
+
+- Added `legal-data/`: JSON Schema (draft 2020-12) contracts for `SourceRecord`, `LegalDocument`, `LegalProvision`, `CourtCase`, `CasePassage`, `LegalRule`, `ReviewRecord`, and `ContentRelease`, with fictional valid and invalid example records and a `README.md` that documents conventions, deviations from `project-bible.md` §9, uncovered entities, and the schema change process. All examples are fictional; no real legal text was added.
+- Added `tools/legal_data_validator/`: a Dart tool that validates the schemas, examples, and cross-references, with unit tests that break one rule at a time. `run_tests.sh` works around a `dart test` failure on checkout paths containing an apostrophe.
+- Added a `legal-data` job to `.github/workflows/repo-checks.yml` and `legal-data/README.md` to the required-files check.
+- Recorded D-085 (Flutter/Dart decided), D-086 (build before legal review; `development` and `production` release channels), and D-087 (JSON Schema contracts, `PROPOSED`) in `decisions.md`. Marked T-002 and T-004 `Ready` with acceptance criteria. Updated `README.md` and `CONTRIBUTING.md`.
+
 ## 2026-12-20 (owner confirmations)
 
 - Recorded the founder's confirmation of D-083 (licences) and T-012 (legal review), and approved D-081 (now `DECIDED`; where it differs from D-084, D-084 prevails). D-082 remains `PROPOSED`.

@@ -64,7 +64,7 @@ flowchart LR
     V --> A["Answer first, then steps, wording, sources"]
 ```
 
-The target design is a Flutter Android app with an on-device quantised language model, a local legal database, local search, and a deterministic rules layer. Technology choices are **proposals** until prototyped and benchmarked. See [`decisions.md`](decisions.md) §11.
+The target design is a Flutter Android app with an on-device quantised language model, a local legal database, local search, and a deterministic rules layer. Flutter is decided (D-085); the other technology choices are **proposals** until prototyped and benchmarked. See [`decisions.md`](decisions.md) §11.
 
 ## Status
 
@@ -98,10 +98,12 @@ The live task list is [`task-registry.md`](task-registry.md), and session notes 
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Expected behaviour. |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability. |
 | [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSE-CONTENT`](LICENSE-CONTENT) | Which licence covers what, and the licence texts. |
+| [`legal-data/`](legal-data/README.md) | JSON Schema contracts for legal sources, legislation, cases, rules, reviews, and releases, with fictional examples only. Real legal text is not stored here yet. |
+| [`tools/`](tools/legal_data_validator/README.md) | Project tooling. Currently the Dart validator for `legal-data/`. |
 | [`.github/`](.github) | Issue forms, pull-request template, and repository checks. |
 | [`.githooks/`](.githooks) | Commit and push guards (see [Working with AI agents](#working-with-ai-agents)). |
 
-Application code, legal data, and tooling directories will be added when there is something to put in them. See the proposed structure in [`project-bible.md` §20](project-bible.md).
+Application code and the real legal corpus will be added when there is something to put in them. See the proposed structure in [`project-bible.md` §20](project-bible.md).
 
 ## How you can help
 

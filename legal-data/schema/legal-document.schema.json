@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://md-nexus.github.io/The-Citizen-s-Handbook/schema/legal-document.schema.json",
+  "title": "LegalDocument",
+  "description": "A constitution, Act, state law, regulation, or other official instrument (project-bible.md section 9.2). Provenance and reuse status are on the linked SourceRecords. Sections are separate LegalProvision records.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "record_type": {
+      "const": "legal_document"
+    },
+    "example_only": {
+      "$ref": "common.schema.json#/$defs/example_only"
+    },
+    "document_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "short_title": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "document_type": {
+      "enum": [
+        "constitution",
+        "act",
+        "state_law",
+        "regulation",
+        "subsidiary_legislation",
+        "other_instrument"
+      ]
+    },
+    "jurisdiction": {
+      "$ref": "common.schema.json#/$defs/jurisdiction"
+    },
+    "issuing_authority": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "act_number_or_identifier": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "assent_or_publication_date": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "commencement_date": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "effective_from": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "effective_to": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "in_force",
+        "amended",
+        "repealed",
+        "partially_repealed",
+        "unknown"
+      ]
+    },
+    "amendments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "amending_document_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "date": {
+            "$ref": "common.schema.json#/$defs/date"
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/text"
+          }
+        },
+        "required": [
+          "description"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "source_ids": {
+      "$ref": "common.schema.json#/$defs/id_list_nonempty"
+    },
+    "review_status": {
+      "$ref": "common.schema.json#/$defs/review_status"
+    },
+    "reviewed_by": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "reviewed_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "notes": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "document_id",
+    "title",
+    "document_type",
+    "jurisdiction",
+    "status",
+    "source_ids",
+    "review_status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/reviewed_requires_reviewer"
+    }
+  ]
+}

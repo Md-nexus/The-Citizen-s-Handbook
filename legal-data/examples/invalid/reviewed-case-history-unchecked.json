@@ -1,0 +1,27 @@
+{
+  "expect_failure_reason": "a reviewed case needs subsequent_history_checked true",
+  "record": {
+    "schema_version": "0.1.0",
+    "example_only": true,
+    "record_type": "court_case",
+    "case_id": "example-case-001",
+    "case_name": "EXAMPLE ONLY v. EXAMPLE ONLY",
+    "court": "Example Court (fictional)",
+    "court_level": "other",
+    "jurisdiction": "NG",
+    "facts_summary": "PLACEHOLDER. Fictional example text. Not a statement of Nigerian law.",
+    "summary_passage_ids": [
+      "example-passage-001"
+    ],
+    "subsequent_history_checked": false,
+    "precedential_status": "unknown",
+    "source_ids": [
+      "example-source-case-001"
+    ],
+    "review_status": "reviewed",
+    "reviewed_by": "Example Reviewer (fictional)",
+    "reviewed_at": "2026-01-02T00:00:00Z",
+    "holding": "PLACEHOLDER. Fictional example text. Not a statement of Nigerian law.",
+    "judgment_date": "2020-01-01"
+  }
+}

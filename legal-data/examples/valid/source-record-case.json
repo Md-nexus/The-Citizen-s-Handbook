@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.1.0",
+  "example_only": true,
+  "record_type": "source_record",
+  "source_id": "example-source-case-001",
+  "source_category": "court_judgment",
+  "title": "EXAMPLE ONLY: Placeholder judgment (fictional)",
+  "issuing_authority": "Example Court (fictional)",
+  "retrieved_at": "2026-01-01T00:00:00Z",
+  "source_file_hash": "070a7bcd1eb7a97e0f20c081b9a1052ae4439fee7acc6556ea377e8897644e5f",
+  "licence_or_reuse_status": "link_only",
+  "redistribution_allowed": false,
+  "review_status": "extracted"
+}

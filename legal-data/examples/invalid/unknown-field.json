@@ -1,0 +1,20 @@
+{
+  "expect_failure_reason": "unknown properties are rejected",
+  "record": {
+    "schema_version": "0.1.0",
+    "example_only": true,
+    "record_type": "legal_document",
+    "document_id": "example-doc-001",
+    "title": "EXAMPLE ONLY: Placeholder Act (fictional)",
+    "short_title": "Placeholder Act",
+    "document_type": "act",
+    "jurisdiction": "NG",
+    "status": "unknown",
+    "source_ids": [
+      "example-source-act-001"
+    ],
+    "review_status": "extracted",
+    "notes": "Fictional fixture. Not a real law.",
+    "confidence": "high"
+  }
+}

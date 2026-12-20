@@ -4,6 +4,20 @@
 
 ---
 
+### 2026-12-20 — Claude (AI agent) — T-003 (legal source and case-law schemas)
+
+- **Work completed:** Eight JSON Schemas for the legal-data contracts, fictional valid and invalid fixtures, a Dart validator with unit tests, `legal-data/README.md`, and a CI job. Finished the test setup that an earlier session left in progress.
+- **Files created or modified:** created `legal-data/` (schemas, `examples/valid/`, `examples/invalid/`, `README.md`) and `tools/legal_data_validator/` (`bin/`, `lib/`, `test/`, `run_tests.sh`, `README.md`, `pubspec.yaml`, `pubspec.lock`). Modified `.github/workflows/repo-checks.yml`, `README.md`, `CONTRIBUTING.md`, `decisions.md`, `task-registry.md`, `changelog.md`, `handover.md`.
+- **Decisions made / proposals raised:** D-085 (Flutter/Dart, from the owner's instruction) and D-086 (develop before legal review, with `development` and `production` release channels, from the owner's instruction) are `DECIDED`. D-087 (JSON Schema in `legal-data/schema/`, validated by a Dart tool) is `PROPOSED`, so the owner should confirm it. T-002 and T-004 are `Ready` with acceptance criteria.
+- **Assumptions:** The schemas use `schema_version` `0.1.0`. Deviations from `project-bible.md` §9 (source fields split into `SourceRecord`, passages as records, renamed review fields) are listed in `legal-data/README.md`.
+- **Tests performed and results:** Local run of `bash tools/legal_data_validator/run_tests.sh`: `dart analyze` clean, validator reports all schemas, examples, and cross-references valid, 31 unit tests passed. The CI checks (required files, relative links, no AI attribution) were run before the commit. The CI result for the push is recorded below if it was confirmed.
+- **Known issues:** Two causes were behind the earlier test trouble. (1) `dart test` embeds the package path unescaped in a generated Dart file, so a path with an apostrophe (`The Citizen's Handbook`) fails to compile; `run_tests.sh` runs from a temporary copy in that case, and GitHub's checkout path has no apostrophe. (2) The cross-reference test helper copied each file onto itself instead of from the source; fixed. `Agency`, `AgencyPower`, `Jurisdiction` reference data, guides, cards, media, and incidents are not modelled yet. The `Dart SDK` version in CI is `stable`, not pinned.
+- **Outstanding work:** Owner to review the schema shape and confirm D-087. T-002 and T-004 are next. The schemas cannot be used for real legal records until T-004 and T-012 have settled sources and reuse rights.
+- **Blockers / questions for the owner:** Confirm D-087, or ask for a different contract format. Say which of T-002 or T-004 to start.
+- **Recommended next steps:** Start T-004 (it feeds T-012), then T-002. Pin the Dart SDK version in CI once a version is chosen.
+
+---
+
 ### 2026-12-20 — Claude (AI agent) — T-011 (owner confirmations)
 
 - **Work completed:** Recorded the owner's confirmations in `decisions.md` §14 (note under the table), set D-081 to `DECIDED`, and updated `task-registry.md` and `changelog.md`. Licensing and standing rules were pushed earlier (`dbbc41a`, CI passed).

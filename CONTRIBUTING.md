@@ -53,7 +53,7 @@ When you propose a source, record as much of this as you can (see [`project-bibl
 1. **Open or find an issue** (or task ID) describing the work and its acceptance criteria.
 2. **Branch** from `main`. Use `task/<TASK-ID>-<short-slug>` where there is a task ID.
 3. **Keep changes small and focused.** One concern per pull request.
-4. **Test and verify.** Run what exists. Do not claim something works unless you checked it, and say how.
+4. **Test and verify.** Run what exists. Do not claim something works unless you checked it, and say how. If you change anything in `legal-data/`, run `bash tools/legal_data_validator/run_tests.sh` (needs the Dart SDK) and follow [`legal-data/README.md`](legal-data/README.md).
 5. **Update the records.** Change the relevant documents when you change a contract or decision. Update `task-registry.md`, add a line to `changelog.md` for meaningful changes, and add a `handover.md` entry for substantial work.
 6. **Open a pull request** using the template. A maintainer reviews it. Legal content also needs qualified legal review before it can be marked approved.
 

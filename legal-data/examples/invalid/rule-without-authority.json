@@ -1,0 +1,20 @@
+{
+  "expect_failure_reason": "every rule needs at least one supporting authority",
+  "record": {
+    "schema_version": "0.1.0",
+    "example_only": true,
+    "record_type": "legal_rule",
+    "rule_id": "example-rule-001",
+    "rule_title": "EXAMPLE ONLY: placeholder rule",
+    "topic": "Placeholder topic",
+    "jurisdiction": "NG",
+    "rule_statement": "PLACEHOLDER. Fictional example text. Not a statement of Nigerian law.",
+    "conditions": [
+      "Placeholder condition"
+    ],
+    "supporting_source_ids": [],
+    "origin": "human_drafted",
+    "version": 1,
+    "review_status": "needs_legal_review"
+  }
+}
