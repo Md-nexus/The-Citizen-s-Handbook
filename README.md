@@ -98,6 +98,8 @@ The live task list is [`task-registry.md`](task-registry.md), and session notes 
 | [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | Expected behaviour. |
 | [`SECURITY.md`](SECURITY.md) | How to report a vulnerability. |
 | [`LICENSING.md`](LICENSING.md), [`LICENSE`](LICENSE), [`LICENSE-CONTENT`](LICENSE-CONTENT) | Which licence covers what, and the licence texts. |
+| [`RESEARCH_REGISTER.md`](RESEARCH_REGISTER.md) | Legal and technical research questions, sources consulted, and findings. Seeded, nothing researched yet; not a source of law. |
+| [`docs/legal-governance/`](docs/legal-governance/primary-sources.md) | Governance research, starting with a survey of primary sources for Nigerian legislation and judgments. |
 | [`legal-data/`](legal-data/README.md) | JSON Schema contracts for legal sources, legislation, cases, rules, reviews, and releases, with fictional examples only. Real legal text is not stored here yet. |
 | [`tools/`](tools/legal_data_validator/README.md) | Project tooling. Currently the Dart validator for `legal-data/`. |
 | [`.github/`](.github) | Issue forms, pull-request template, and repository checks. |

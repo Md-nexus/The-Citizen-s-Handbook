@@ -4,6 +4,20 @@
 
 ---
 
+### 2026-12-20 — Claude (AI agent) — T-002 and T-004 (research register, primary-source survey)
+
+- **Work completed:** Created the research register with ten seeded questions, and a first survey of primary sources for Nigerian legislation and judgments.
+- **Files created or modified:** created `RESEARCH_REGISTER.md` and `docs/legal-governance/primary-sources.md`. Modified `README.md`, `task-registry.md`, `changelog.md`, `handover.md`.
+- **Decisions made / proposals raised:** none. The reuse statuses in the survey are proposals for T-012, not decisions.
+- **Assumptions:** The owner's instruction "both actually start building this stuff" meant T-002 and T-004, the two `Ready` tasks.
+- **Tests performed and results:** The CI link check passes locally. Source facts come from pages opened with a fetch tool. It sometimes returned stored copies of unknown or earlier dates, and the survey says so where it happened. **Not done:** I did not open the Constitution or ACJA files on the Ministry of Justice site, the supremecourt.gov.ng content (it needs JavaScript), PLAC's post-2002 acts page, or any court, National Assembly, or gazette site. I did not read any robots.txt.
+- **Known issues:** Coverage is four sources, not a complete survey. NigeriaLII's judgments listing in the copy I saw stopped at 2017, and that may be an old copy.
+- **Outstanding work:** Visit the unvisited leads in a real browser. T-012 must decide the approach to reuse rights. Ask NigeriaLII about bulk access and licensing.
+- **Blockers / questions for the owner:** (1) NigeriaLII's NonCommercial licence is a poor fit for the project's CC BY content. Do you want to ask them for bulk access or a different licence? (2) Who will do the legal review in T-012?
+- **Recommended next steps:** T-006 needs a narrow topic and verified texts. Choose the topic (for example, stop and search under the ACJA 2015 and the Constitution) and the base-text source before starting it.
+
+---
+
 ### 2026-12-20 — Claude (AI agent) — T-003 (legal source and case-law schemas)
 
 - **Work completed:** Eight JSON Schemas for the legal-data contracts, fictional valid and invalid fixtures, a Dart validator with unit tests, `legal-data/README.md`, and a CI job. Finished the test setup that an earlier session left in progress.

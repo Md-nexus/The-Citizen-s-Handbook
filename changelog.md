@@ -2,6 +2,12 @@
 
 > Meaningful changes to the project, newest first. Add an entry whenever you change documents, contracts, schemas, code, or governance. Do not rewrite earlier entries.
 
+## 2026-12-20 (research register and primary-source survey, T-002 and T-004)
+
+- Added `RESEARCH_REGISTER.md` (T-002): usage rules, entry template, and ten entries RQ-001 to RQ-010 seeded from the legal research questions in `decisions.md` §12, all `unresearched`.
+- Added `docs/legal-governance/primary-sources.md` (T-004): a survey of NigeriaLII, PLAC Laws of Nigeria, the Federal Ministry of Justice, and the Supreme Court of Nigeria, with coverage, access, and reuse terms read from the pages themselves, plus a list of unvisited leads. Records that NigeriaLII's terms are CC BY-NC 4.0 and prohibit scraping and bulk download, and that no surveyed source has a confirmed open licence. No third-party legal text was added.
+- Updated the repository guide in `README.md`.
+
 ## 2026-12-20 (legal-data schemas, T-003)
 
 - Added `legal-data/`: JSON Schema (draft 2020-12) contracts for `SourceRecord`, `LegalDocument`, `LegalProvision`, `CourtCase`, `CasePassage`, `LegalRule`, `ReviewRecord`, and `ContentRelease`, with fictional valid and invalid example records and a `README.md` that documents conventions, deviations from `project-bible.md` §9, uncovered entities, and the schema change process. All examples are fictional; no real legal text was added.
