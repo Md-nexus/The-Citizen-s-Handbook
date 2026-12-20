@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# pre-push hook: refuse to push commits that carry AI/agent attribution.
+# Catches commits made with --no-verify or by tools that bypass commit-msg.
+# See AGENTS.md section 5.1.
+set -u
+
+hook_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=attribution-patterns.sh
+. "$hook_dir/attribution-patterns.sh"
+
+zero="0000000000000000000000000000000000000000"
+bad=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue   # branch deletion: nothing to scan
+
+  if [ "$remote_sha" = "$zero" ]; then
+    revs=("$local_sha" "--not" "--remotes")  # new branch: scan commits not on any remote
+  else
+    revs=("$remote_sha..$local_sha")
+  fi
+
+  while read -r commit; do
+    [ -z "$commit" ] && continue
+    body="$(git show -s --format=%B "$commit")"
+    ident="$(git show -s --format='%an <%ae>%n%cn <%ce>' "$commit")"
+    if printf '%s\n' "$body" | grep -Eiq "$AI_COAUTHOR_RE|$AI_GENERATED_RE|$AI_EMOJI_RE" \
+       || printf '%s\n' "$ident" | grep -Eiq "${AI_NAMES}"; then
+      echo "pre-push: commit $(git rev-parse --short "$commit") carries AI/agent attribution:" >&2
+      git show -s --format='    %h %s' "$commit" >&2
+      bad=1
+    fi
+  done < <(git rev-list "${revs[@]}")
+done
+
+if [ "$bad" -ne 0 ]; then
+  echo "pre-push: push refused. Commits must be authored by the project owner only (AGENTS.md section 5.1)." >&2
+  echo "          Fix unpushed commits (e.g. git commit --amend / git rebase -i) and push again." >&2
+  exit 1
+fi
+
+exit 0

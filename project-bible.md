@@ -66,6 +66,8 @@ proposing architecture.
 
 Before implementation:
 
+-   Read `AGENTS.md` first and follow its change-safety and git rules
+    (including owner-only commit authorship).
 -   Read `idea.md`, `decisions.md`, and this document.
 -   Identify the relevant requirements and decision IDs.
 -   Inspect the existing repository before proposing a new structure.
@@ -1527,9 +1529,17 @@ the-citizens-handbook/
 ├── CONTRIBUTING.md
 ├── CODE_OF_CONDUCT.md
 ├── SECURITY.md
+├── AGENTS.md
+├── CLAUDE.md
+├── GEMINI.md
 ├── idea.md
 ├── decisions.md
 ├── project-bible.md
+├── task-registry.md
+├── handover.md
+├── changelog.md
+├── .githooks/
+├── .claude/
 ├── docs/
 │   ├── product/
 │   ├── architecture/

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# commit-msg hook: remove AI/agent attribution from the commit message.
+# The commit is authored by the project owner only. See AGENTS.md section 5.1.
+set -u
+
+msg_file="$1"
+hook_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=attribution-patterns.sh
+. "$hook_dir/attribution-patterns.sh"
+
+tmp="$(mktemp)"
+trap 'rm -f "$tmp"' EXIT
+
+grep -Eiv "$AI_COAUTHOR_RE" "$msg_file" \
+  | grep -Eiv "$AI_GENERATED_RE" \
+  | grep -Ev "$AI_EMOJI_RE" > "$tmp"
+
+# Refuse an empty message (nothing left except blanks and comments).
+if ! grep -Ev '^[[:space:]]*(#.*)?$' "$tmp" > /dev/null; then
+  echo "commit-msg: the message is empty after removing AI attribution. Write a real commit message." >&2
+  exit 1
+fi
+
+if ! cmp -s "$msg_file" "$tmp"; then
+  cat "$tmp" > "$msg_file"
+  echo "commit-msg: removed AI/agent attribution from the commit message (see AGENTS.md section 5.1)." >&2
+fi
+
+exit 0
