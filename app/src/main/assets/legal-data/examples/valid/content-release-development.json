@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1.0",
+  "example_only": true,
+  "record_type": "content_release",
+  "release_id": "example-release-dev-001",
+  "version": "0.0.1",
+  "channel": "development",
+  "contains_unverified_content": true,
+  "released_at": "2026-01-03T00:00:00Z",
+  "source_manifest": [
+    {
+      "source_id": "example-source-act-001",
+      "source_file_hash": "62fb1c0346777abf62df52e3e5a908875e0fe6ac46a24915bd51f0dac77b4ee0"
+    }
+  ],
+  "items": [
+    {
+      "record_type": "legal_document",
+      "record_id": "example-doc-001",
+      "record_sha256": "707f302cd00b56cf73c996ee9dc0f427f7173ee1f0595706bc2157540bb7cb2c",
+      "review_status": "extracted"
+    }
+  ],
+  "changelog": [
+    "Fictional example release."
+  ],
+  "known_gaps": [
+    "Everything here is fictional."
+  ],
+  "integrity": {
+    "algorithm": "sha256",
+    "manifest_sha256": "1e18c986fbea93aac8a896c5d9804c8563d32e649020601b9af215c292d24973"
+  }
+}

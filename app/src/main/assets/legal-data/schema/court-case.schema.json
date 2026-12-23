@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://md-nexus.github.io/The-Citizen-s-Handbook/schema/court-case.schema.json",
+  "title": "CourtCase",
+  "description": "Judgment and case metadata (project-bible.md section 9.3). Summaries must trace to CasePassage records; reviewed cases must say whether subsequent history was checked.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "record_type": {
+      "const": "court_case"
+    },
+    "example_only": {
+      "$ref": "common.schema.json#/$defs/example_only"
+    },
+    "case_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "case_name": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "neutral_citation": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "suit_or_appeal_number": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "court": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "court_level": {
+      "enum": [
+        "apex",
+        "appellate",
+        "superior_trial",
+        "lower",
+        "tribunal",
+        "other"
+      ],
+      "description": "Generic tier. The precise Nigerian court hierarchy is a research item (T-002), not encoded here."
+    },
+    "jurisdiction": {
+      "$ref": "common.schema.json#/$defs/jurisdiction"
+    },
+    "judgment_date": {
+      "$ref": "common.schema.json#/$defs/date"
+    },
+    "parties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "common.schema.json#/$defs/name"
+          },
+          "role": {
+            "$ref": "common.schema.json#/$defs/name"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "legal_issues": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      }
+    },
+    "facts_summary": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "holding": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "orders": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/text"
+      }
+    },
+    "legal_principles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "statement": {
+            "$ref": "common.schema.json#/$defs/text"
+          },
+          "passage_ids": {
+            "$ref": "common.schema.json#/$defs/id_list"
+          }
+        },
+        "required": [
+          "statement"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "statutes_considered": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "document_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "provision_ids": {
+            "$ref": "common.schema.json#/$defs/id_list"
+          }
+        },
+        "required": [
+          "document_id"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "summary_passage_ids": {
+      "$ref": "common.schema.json#/$defs/id_list",
+      "description": "CasePassage IDs that the facts summary and holding are drawn from."
+    },
+    "subsequent_history_checked": {
+      "type": "boolean",
+      "description": "Has later treatment of this case been checked? false means unknown, not clean."
+    },
+    "subsequent_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "$ref": "common.schema.json#/$defs/date"
+          },
+          "treatment": {
+            "enum": [
+              "affirmed",
+              "reversed",
+              "overruled",
+              "distinguished",
+              "followed",
+              "applied",
+              "criticised",
+              "unknown"
+            ]
+          },
+          "related_case_id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "description": {
+            "$ref": "common.schema.json#/$defs/text"
+          }
+        },
+        "required": [
+          "treatment"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "precedential_status": {
+      "enum": [
+        "binding",
+        "persuasive",
+        "overruled",
+        "superseded",
+        "unknown"
+      ]
+    },
+    "source_ids": {
+      "$ref": "common.schema.json#/$defs/id_list_nonempty"
+    },
+    "review_status": {
+      "$ref": "common.schema.json#/$defs/review_status"
+    },
+    "reviewed_by": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "reviewed_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "case_id",
+    "case_name",
+    "court",
+    "court_level",
+    "jurisdiction",
+    "subsequent_history_checked",
+    "precedential_status",
+    "source_ids",
+    "review_status"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "$ref": "common.schema.json#/$defs/reviewed_requires_reviewer"
+    },
+    {
+      "description": "A reviewed or approved case needs a holding that traces to passages, and a completed subsequent-history check.",
+      "if": {
+        "properties": {
+          "review_status": {
+            "enum": [
+              "reviewed",
+              "approved_for_release"
+            ]
+          }
+        },
+        "required": [
+          "review_status"
+        ]
+      },
+      "then": {
+        "required": [
+          "holding",
+          "summary_passage_ids",
+          "judgment_date"
+        ],
+        "properties": {
+          "summary_passage_ids": {
+            "minItems": 1
+          },
+          "subsequent_history_checked": {
+            "const": true
+          }
+        }
+      }
+    }
+  ]
+}

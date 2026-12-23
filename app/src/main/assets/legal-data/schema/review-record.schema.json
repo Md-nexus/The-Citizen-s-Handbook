@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://md-nexus.github.io/The-Citizen-s-Handbook/schema/review-record.schema.json",
+  "title": "ReviewRecord",
+  "description": "One legal or editorial review decision about one record (project-bible.md section 17). Review history is append-only: a new decision is a new record.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "$ref": "common.schema.json#/$defs/schema_version"
+    },
+    "record_type": {
+      "const": "review_record"
+    },
+    "example_only": {
+      "$ref": "common.schema.json#/$defs/example_only"
+    },
+    "review_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "subject_type": {
+      "enum": [
+        "source_record",
+        "legal_document",
+        "legal_provision",
+        "court_case",
+        "case_passage",
+        "legal_rule"
+      ]
+    },
+    "subject_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "reviewer_name": {
+      "$ref": "common.schema.json#/$defs/name"
+    },
+    "reviewer_qualification": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "decision": {
+      "enum": [
+        "approved",
+        "changes_requested",
+        "rejected",
+        "disputed"
+      ]
+    },
+    "reviewed_at": {
+      "$ref": "common.schema.json#/$defs/datetime"
+    },
+    "conflict_of_interest_declared": {
+      "type": "boolean"
+    },
+    "comments": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "supersedes_review_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    }
+  },
+  "required": [
+    "schema_version",
+    "record_type",
+    "review_id",
+    "subject_type",
+    "subject_id",
+    "reviewer_name",
+    "reviewer_qualification",
+    "decision",
+    "reviewed_at",
+    "conflict_of_interest_declared"
+  ],
+  "additionalProperties": false
+}

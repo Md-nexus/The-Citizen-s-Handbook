@@ -102,10 +102,11 @@ The live task list is [`task-registry.md`](task-registry.md), and session notes 
 | [`docs/legal-governance/`](docs/legal-governance/primary-sources.md) | Governance research, starting with a survey of primary sources for Nigerian legislation and judgments. |
 | [`legal-data/`](legal-data/README.md) | JSON Schema contracts for legal sources, legislation, cases, rules, reviews, and releases, with fictional examples only. Real legal text is not stored here yet. |
 | [`tools/`](tools/legal_data_validator/README.md) | Project tooling. Currently the Dart validator for `legal-data/`. |
+| [`app/`](app) | Offline-first Android prototype (Kotlin + Jetpack Compose) implementing the handbook UI, local legal-data validator, Rights Recorder (audio-only local capture, SHA-256 hashing, export), practice scenarios, and governance views. All legal content remains **unverified**. |
 | [`.github/`](.github) | Issue forms, pull-request template, and repository checks. |
 | [`.githooks/`](.githooks) | Commit and push guards (see [Working with AI agents](#working-with-ai-agents)). |
 
-Application code and the real legal corpus will be added when there is something to put in them. See the proposed structure in [`project-bible.md` §20](project-bible.md).
+The Android debug APK builds via `./gradlew :app:assembleDebug` (output: `app/build/outputs/apk/debug/app-debug.apk`). It requests no `INTERNET` permission and stores all data locally on device. The real, reviewer-approved legal corpus will be added once reviewed; see the proposed structure in [`project-bible.md` §20](project-bible.md).
 
 ## How you can help
 

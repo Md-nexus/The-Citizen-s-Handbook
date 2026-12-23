@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">The Citizen\'s Handbook</string>
+    <string name="app_subtitle">NG · Dev 0.1.0</string>
+    <string name="unverified_notice">Unverified dev build (D-086)</string>
+    <string name="emergency_mode">Emergency Mode</string>
+    <string name="quick_exit">Quick Exit</string>
+    <string name="cd_toggle_menu">Toggle navigation menu</string>
+    <string name="cd_bookmark_card">Bookmark card to Home</string>
+    <string name="cd_delete_item">Delete item</string>
+    <string name="cd_read_aloud">Toggle read aloud</string>
+</resources>
