@@ -24,6 +24,8 @@ interface HomeViewProps {
   corpusMeta: CorpusPackMeta;
   validFixtureCount: number;
   userRecordCount: number;
+  statuteCount: number;
+  provisionCount: number;
   recordingCount: number;
 }
 
@@ -33,6 +35,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
   corpusMeta,
   validFixtureCount,
   userRecordCount,
+  statuteCount,
+  provisionCount,
   recordingCount,
 }) => {
   const [question, setQuestion] = useState('');
@@ -238,7 +242,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <div>
                   <div className="text-sm font-medium text-[#1C1917]">Legal Library &amp; Schema Validator</div>
                   <div className="text-xs text-[#57534E]">
-                    9 Draft 2020-12 schemas · {validFixtureCount + userRecordCount} records
+                    {statuteCount} statutes · {provisionCount} provisions (unverified) · {validFixtureCount + userRecordCount} fixtures/drafts
                   </div>
                 </div>
               </div>

@@ -21,6 +21,7 @@ import type { CorpusRecordWrapper, RecordType, ValidationResult } from '../types
 import { StatusTag, reviewStatusTone } from './StatusTag';
 
 interface LegalLibraryViewProps {
+  nigerianRecords: CorpusRecordWrapper[];
   fixtures: CorpusRecordWrapper[];
   userRecords: CorpusRecordWrapper[];
   onAddUserRecord: (rec: CorpusRecordWrapper) => void;
@@ -42,15 +43,18 @@ const SAMPLE_DRAFT_RULE = `{
 }`;
 
 export const LegalLibraryView: React.FC<LegalLibraryViewProps> = ({
+  nigerianRecords,
   fixtures,
   userRecords,
   onAddUserRecord,
   onRemoveUserRecord,
 }) => {
-  const [tab, setTab] = useState<'corpus' | 'validator' | 'schemas' | 'sources'>('corpus');
+  const [tab, setTab] = useState<'statutes' | 'corpus' | 'validator' | 'schemas' | 'sources'>('statutes');
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState<string>('all');
-  const [selectedRecordId, setSelectedRecordId] = useState<string>(fixtures[0]?.id ?? '');
+  const [originFilter, setOriginFilter] = useState<'all' | 'nigerian' | 'fixtures' | 'local'>('all');
+  const [selectedDocId, setSelectedDocId] = useState<string>('doc-cfrn-1999');
+  const [selectedRecordId, setSelectedRecordId] = useState<string>(nigerianRecords[0]?.id ?? fixtures[0]?.id ?? '');
   const [draftJson, setDraftJson] = useState(SAMPLE_DRAFT_RULE);
   const [draftValidation, setDraftValidation] = useState<ValidationResult | null>(null);
   const [draftError, setDraftError] = useState<string | null>(null);
@@ -58,7 +62,36 @@ export const LegalLibraryView: React.FC<LegalLibraryViewProps> = ({
 
   const schemas = useMemo(() => getLoadedSchemas(), []);
   const invalidFixtures = useMemo(() => getInvalidFixtures(), []);
-  const allRecords = useMemo(() => [...fixtures, ...userRecords], [fixtures, userRecords]);
+  const allRecords = useMemo(
+    () => [...nigerianRecords, ...fixtures, ...userRecords],
+    [nigerianRecords, fixtures, userRecords]
+  );
+
+  const statuteDocs = useMemo(
+    () => nigerianRecords.filter((r) => r.recordType === 'legal_document'),
+    [nigerianRecords]
+  );
+  const provisionsByDoc = useMemo(() => {
+    const map = new Map<string, CorpusRecordWrapper[]>();
+    for (const r of nigerianRecords) {
+      if (r.recordType !== 'legal_provision') continue;
+      const docId = String(r.data.document_id ?? '');
+      const list = map.get(docId) ?? [];
+      list.push(r);
+      map.set(docId, list);
+    }
+    for (const list of map.values()) {
+      list.sort((a, b) => Number(a.data.order ?? 0) - Number(b.data.order ?? 0));
+    }
+    return map;
+  }, [nigerianRecords]);
+  const sourceById = useMemo(() => {
+    const map = new Map<string, CorpusRecordWrapper>();
+    for (const r of allRecords) {
+      if (r.recordType === 'source_record') map.set(r.id, r);
+    }
+    return map;
+  }, [allRecords]);
 
   const refCheck = useMemo(() => checkCorpusCrossReferences(allRecords), [allRecords]);
 
@@ -88,12 +121,26 @@ export const LegalLibraryView: React.FC<LegalLibraryViewProps> = ({
     const q = searchTerm.trim().toLowerCase();
     return allRecords.filter((rec) => {
       if (typeFilter !== 'all' && rec.recordType !== typeFilter) return false;
+      if (originFilter === 'nigerian' && (rec.isFixture || rec.isUserAdded)) return false;
+      if (originFilter === 'fixtures' && !rec.isFixture) return false;
+      if (originFilter === 'local' && !rec.isUserAdded) return false;
       if (!q) return true;
       return `${rec.id} ${rec.recordType} ${rec.fileName} ${JSON.stringify(rec.data)}`
         .toLowerCase()
         .includes(q);
     });
-  }, [allRecords, searchTerm, typeFilter]);
+  }, [allRecords, searchTerm, typeFilter, originFilter]);
+
+  const activeStatute =
+    statuteDocs.find((d) => d.id === selectedDocId) ?? statuteDocs[0] ?? null;
+  const activeStatuteProvisions = activeStatute
+    ? (provisionsByDoc.get(activeStatute.id) ?? [])
+    : [];
+  const activeStatuteSources = activeStatute && Array.isArray(activeStatute.data.source_ids)
+    ? (activeStatute.data.source_ids as string[])
+        .map((id) => sourceById.get(id))
+        .filter((x): x is CorpusRecordWrapper => Boolean(x))
+    : [];
 
   const activeRecord =
     allRecords.find((r) => r.id === selectedRecordId) ?? filteredRecords[0] ?? null;
@@ -164,15 +211,19 @@ export const LegalLibraryView: React.FC<LegalLibraryViewProps> = ({
           Legal Library &amp; Data Contract Explorer
         </h1>
         <p className="text-sm text-[#57534E] max-w-3xl leading-relaxed">
-          Directly loads the repository’s real <code className="font-mono text-xs">legal-data/</code>{' '}
-          JSON Schemas and fictional fixtures. No real Nigerian legal text is bundled yet until
-          primary-source verification (T-004) and licensing review (T-012) are complete.
+          Includes {statuteDocs.length} foundational Nigerian statutes (1999 Constitution Ch. IV,
+          Nigeria Police Act 2020, ACJA 2015, Evidence Act 2011/2023, Anti-Torture Act 2017, FRSC,
+          Customs, Immigration, Correctional, NSA, Cybercrimes, and NDPA) plus the repository’s{' '}
+          <code className="font-mono text-xs">legal-data/</code> schemas and fictional fixtures. All
+          statutory summaries are <strong className="text-[#9A3412]">unverified</strong> and full
+          official PDFs are not bundled pending T-004/T-012.
         </p>
       </header>
 
       {/* Tabs */}
       <div className="flex flex-wrap border-b border-[#D6CEBE]">
         {[
+          { id: 'statutes', label: `Nigerian Statutes (${statuteDocs.length})` },
           { id: 'corpus', label: `Corpus & Graph (${allRecords.length})` },
           { id: 'validator', label: 'Live Schema Validator' },
           { id: 'schemas', label: `JSON Schemas (${schemas.length})` },
@@ -193,6 +244,136 @@ export const LegalLibraryView: React.FC<LegalLibraryViewProps> = ({
         ))}
       </div>
 
+      {tab === 'statutes' && (
+        <div className="grid lg:grid-cols-12 gap-5 items-start">
+          <div className="lg:col-span-4 border border-[#D6CEBE] bg-[#FBF9F5] divide-y divide-[#D6CEBE]">
+            {statuteDocs.map((doc) => {
+              const count = (provisionsByDoc.get(doc.id) ?? []).length;
+              const active = activeStatute?.id === doc.id;
+              return (
+                <button
+                  key={doc.id}
+                  type="button"
+                  onClick={() => setSelectedDocId(doc.id)}
+                  className={`w-full p-3.5 text-left transition-colors cursor-pointer ${
+                    active ? 'bg-[#14532D] text-[#F7F4EE]' : 'hover:bg-[#EBE6DF]/60 text-[#1C1917]'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium text-sm leading-snug">
+                      {String(doc.data.short_title ?? doc.data.title)}
+                    </span>
+                    <span
+                      className={`font-mono text-[10px] shrink-0 ${
+                        active ? 'text-[#86EFAC]' : 'text-[#78716C]'
+                      }`}
+                    >
+                      {count} sec
+                    </span>
+                  </div>
+                  <div
+                    className={`font-mono text-[10px] uppercase mt-1 ${
+                      active ? 'text-[#F7F4EE]/75' : 'text-[#78716C]'
+                    }`}
+                  >
+                    {String(doc.data.document_type)} · {String(doc.data.jurisdiction)}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          {activeStatute && (
+            <article className="lg:col-span-8 border border-[#1C1917]/20 bg-white p-5 sm:p-6 space-y-5">
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#D6CEBE] pb-4">
+                <div className="space-y-1">
+                  <div className="font-mono text-[11px] uppercase text-[#78716C]">
+                    {String(activeStatute.data.document_type)} · {String(activeStatute.data.jurisdiction)}
+                    {activeStatute.data.assent_or_publication_date
+                      ? ` · assented ${String(activeStatute.data.assent_or_publication_date)}`
+                      : ''}
+                    {activeStatute.data.commencement_date
+                      ? ` · commenced ${String(activeStatute.data.commencement_date)}`
+                      : ''}
+                  </div>
+                  <h2 className="font-display text-2xl font-semibold text-[#1C1917] leading-tight">
+                    {String(activeStatute.data.title)}
+                  </h2>
+                </div>
+                <StatusTag
+                  label={String(activeStatute.data.review_status)}
+                  tone={reviewStatusTone(String(activeStatute.data.review_status))}
+                />
+              </div>
+
+              <div className="border border-[#9A3412]/30 bg-[#9A3412]/8 p-3.5 text-xs text-[#1C1917] leading-relaxed">
+                <strong className="text-[#9A3412]">Unverified summary metadata: </strong>
+                {String(activeStatute.data.notes ?? '')} Full official gazetted text is not bundled
+                pending verification and redistribution clearance (T-004, T-012).
+              </div>
+
+              {activeStatuteSources.length > 0 && (
+                <div className="flex flex-wrap items-center gap-3 text-xs border-b border-[#D6CEBE] pb-3">
+                  <span className="font-mono text-[10px] uppercase text-[#78716C]">
+                    Source record:
+                  </span>
+                  {activeStatuteSources.map((src) => (
+                    <span key={src.id} className="inline-flex items-center gap-2 font-mono text-[11px]">
+                      <span>{src.id}</span>
+                      <StatusTag
+                        label={`reuse: ${String(src.data.licence_or_reuse_status)}`}
+                        tone={reviewStatusTone(String(src.data.licence_or_reuse_status))}
+                      />
+                      {typeof src.data.source_url === 'string' && (
+                        <a
+                          href={src.data.source_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="text-[#14532D] hover:underline inline-flex items-center gap-0.5"
+                        >
+                          Link <ExternalLink className="w-3 h-3" />
+                        </a>
+                      )}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <div className="space-y-3">
+                <h3 className="font-mono text-xs uppercase tracking-wider text-[#14532D]">
+                  Indexed Sections ({activeStatuteProvisions.length})
+                </h3>
+                {activeStatuteProvisions.length === 0 ? (
+                  <div className="border border-[#D6CEBE] bg-[#FBF9F5] p-4 text-xs text-[#57534E]">
+                    Act-level metadata record added. Individual section summaries have not yet been
+                    extracted from the official text (see T-006 / RQ-003).
+                  </div>
+                ) : (
+                  <div className="divide-y divide-[#D6CEBE] border border-[#D6CEBE]">
+                    {activeStatuteProvisions.map((prov) => (
+                      <div key={prov.id} className="p-4 bg-[#FBF9F5] space-y-1.5">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <div className="font-medium text-sm text-[#1C1917]">
+                            <span className="font-mono text-[#14532D] mr-2">
+                              {String(prov.data.number)}
+                            </span>
+                            {String(prov.data.heading)}
+                          </div>
+                          <StatusTag label="needs_legal_review" tone="terracotta" />
+                        </div>
+                        <p className="text-xs text-[#1C1917] leading-relaxed">
+                          {String(prov.data.text)}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          )}
+        </div>
+      )}
+
       {tab === 'corpus' && (
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row gap-3">
@@ -206,6 +387,16 @@ export const LegalLibraryView: React.FC<LegalLibraryViewProps> = ({
                 className="w-full py-2.5 text-sm bg-transparent focus:outline-none"
               />
             </div>
+            <select
+              value={originFilter}
+              onChange={(e) => setOriginFilter(e.target.value as typeof originFilter)}
+              className="border border-[#D6CEBE] bg-white px-3 py-2.5 text-sm text-[#1C1917]"
+            >
+              <option value="all">All sources</option>
+              <option value="nigerian">Nigerian corpus (unverified)</option>
+              <option value="fixtures">Fictional fixtures</option>
+              <option value="local">Local drafts</option>
+            </select>
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value)}

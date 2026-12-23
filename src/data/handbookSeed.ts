@@ -23,7 +23,7 @@ export const AGENCY_PROFILES: AgencyProfile[] = [
     shortName: 'Police (NPF)',
     level: 'federal',
     jurisdictionScope: 'Nigeria (NG) — Federal agency operating nationwide',
-    enablingLawStatus: 'Unverified in app corpus — primary text ingestion pending (T-004, T-006)',
+    enablingLawStatus: 'Nigeria Police Act, 2020 (assented 16 Sep 2020); ACJA 2015; 1999 Constitution Ch. IV — unverified summaries loaded in Legal Library.',
     summary:
       'Primary domestic policing agency. Encounter guides must separate ordinary stops, searches, device examinations, seizures, arrests, and detention — they do not share one blanket power.',
     distinctPowersNote:
@@ -46,7 +46,7 @@ export const AGENCY_PROFILES: AgencyProfile[] = [
     shortName: 'FRSC',
     level: 'federal',
     jurisdictionScope: 'Nigeria (NG) — Federal road traffic enforcement',
-    enablingLawStatus: 'Unverified in app corpus — enabling statute ingestion pending (T-006)',
+    enablingLawStatus: 'Federal Road Safety Commission (Establishment) Act, 2007 — unverified metadata loaded in Legal Library.',
     summary:
       'Federal body responsible for road safety and traffic compliance. Powers are distinct from general criminal policing powers.',
     distinctPowersNote:
@@ -92,7 +92,7 @@ export const AGENCY_PROFILES: AgencyProfile[] = [
     shortName: 'Customs',
     level: 'federal',
     jurisdictionScope: 'Nigeria (NG) — Federal border, import, and excise enforcement',
-    enablingLawStatus: 'Unverified in app corpus — enabling legislation pending (T-006)',
+    enablingLawStatus: 'Nigeria Customs Service Act, 2023 (Act No. 35 of 2023) — unverified metadata loaded in Legal Library.',
     summary:
       'Federal service enforcing customs, border, import/export, and excise laws. Its statutory powers differ from road-traffic or general policing powers.',
     distinctPowersNote:
@@ -115,7 +115,7 @@ export const AGENCY_PROFILES: AgencyProfile[] = [
     shortName: 'Immigration',
     level: 'federal',
     jurisdictionScope: 'Nigeria (NG) — Federal passport, visa, and border control',
-    enablingLawStatus: 'Unverified in app corpus — enabling legislation pending (T-006)',
+    enablingLawStatus: 'Immigration Act, 2015 (Act No. 8 of 2015) — unverified metadata loaded in Legal Library.',
     summary:
       'Federal agency covering travel documents, entry/exit control, residency, and related immigration functions.',
     distinctPowersNote:
@@ -138,7 +138,7 @@ export const AGENCY_PROFILES: AgencyProfile[] = [
     shortName: 'DSS',
     level: 'federal',
     jurisdictionScope: 'Nigeria (NG) — Federal internal security & intelligence',
-    enablingLawStatus: 'Unverified in app corpus — statutory scope review pending (T-006)',
+    enablingLawStatus: 'National Security Agencies Act (Cap. N74 LFN; Decree No. 19 of 1986) — unverified metadata loaded in Legal Library.',
     summary:
       'Internal security service whose statutory mandate, search, arrest, and detention safeguards require separate verified analysis.',
     distinctPowersNote:
@@ -161,7 +161,7 @@ export const AGENCY_PROFILES: AgencyProfile[] = [
     shortName: 'Correctional',
     level: 'federal',
     jurisdictionScope: 'Nigeria (NG) — Federal custodial & non-custodial services',
-    enablingLawStatus: 'Unverified in app corpus — enabling statute ingestion pending (T-006)',
+    enablingLawStatus: 'Nigerian Correctional Service Act, 2019 — unverified metadata loaded in Legal Library.',
     summary:
       'Manages custodial centres, detainee rights, visitation rules, and correctional procedures distinct from street enforcement.',
     distinctPowersNote:
@@ -315,7 +315,7 @@ export const EMERGENCY_TEMPLATES: EmergencyTemplate[] = [
     whatToSay:
       'I do not consent to a voluntary search of my phone. Please identify the legal authority for this request.',
     authorityStatus:
-      'Unverified template from project-bible.md §7.3 — exact Nigerian Constitution, ACJA, Police Act, and case-law citations pending human review (T-006).',
+      'UNVERIFIED REFERENCES IN LIBRARY: 1999 Constitution s. 37 (privacy); Nigeria Police Act 2020 ss. 49–51, 54 (stop & search safeguards); ACJA 2015 ss. 9–10 (search/inventory after arrest). Compelled unlocking rules remain unresearched (RQ-001, RQ-002).',
     researchRefs: ['RQ-001', 'RQ-002'],
     exceptions: [
       'This is a development-channel format illustration only — not a verified legal conclusion.',
@@ -345,7 +345,7 @@ export const EMERGENCY_TEMPLATES: EmergencyTemplate[] = [
     whatToSay:
       'Good day, officer. Please clarify which agency you represent and the specific basis for this stop or search.',
     authorityStatus:
-      'Pending verified agency statutes and state-by-state rules (RQ-003, RQ-004, RQ-009). No section number shown until reviewed.',
+      'UNVERIFIED REFERENCES IN LIBRARY: Nigeria Police Act 2020 ss. 49–51, 54 (reasonable suspicion restrictions); FRSC Act 2007; Customs Service Act 2023. State VIO laws still pending (RQ-009).',
     researchRefs: ['RQ-003', 'RQ-004', 'RQ-009'],
     exceptions: [
       'VIO and state vehicle-inspection rules vary by Nigerian state (NG-XX).',
@@ -375,7 +375,7 @@ export const EMERGENCY_TEMPLATES: EmergencyTemplate[] = [
     whatToSay:
       'Am I free to leave, or am I being placed under arrest? If I am being detained, please state the reason and allow me to contact my lawyer.',
     authorityStatus:
-      'Unverified placeholder pending ingestion of verified Nigerian constitutional and criminal-procedure sources (RQ-003, RQ-004).',
+      'UNVERIFIED REFERENCES IN LIBRARY: 1999 Constitution ss. 34, 35 (incl. 24/48 hr rule in s. 35(4)-(5)), 36; Police Act 2020 ss. 32, 35, 38, 62–64, 69–70; ACJA 2015 ss. 6–8, 14–15, 17, 158–162; Anti-Torture Act 2017.',
     researchRefs: ['RQ-003', 'RQ-004'],
     exceptions: [
       'Do not import foreign phrases (such as "Miranda rights") as Nigerian law.',
@@ -404,7 +404,7 @@ export const EMERGENCY_TEMPLATES: EmergencyTemplate[] = [
     whatToSay:
       'I am stepping back to avoid interfering and prioritising safety.',
     authorityStatus:
-      'Pending legal research into recording public officers (RQ-007) and digital evidence requirements (RQ-008).',
+      'UNVERIFIED REFERENCES IN LIBRARY: Evidence Act 2011 (as amended 2023) s. 84 & ss. 84A–84D (electronic records). Rules on recording public officers remain unresearched (RQ-007, RQ-008).',
     researchRefs: ['RQ-007', 'RQ-008'],
     exceptions: [
       'A cryptographic hash (SHA-256) only proves the file was not altered after hashing — it does not prove truth or guarantee court admissibility.',

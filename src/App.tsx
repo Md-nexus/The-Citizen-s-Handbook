@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { CorpusRecordWrapper, NavSection } from './types/handbook';
 import { getValidFixtures } from './data/legalDataLoader';
+import { NIGERIAN_CORPUS_RECORDS } from './data/nigerianCorpus';
 import { useHandbookStore } from './hooks/useLocalStore';
 import { HomeView } from './components/HomeView';
 import { EmergencyModeView } from './components/EmergencyModeView';
@@ -48,8 +49,16 @@ export function App() {
   const store = useHandbookStore();
   const validFixtures = useMemo(() => getValidFixtures(), []);
   const allCorpusRecords = useMemo(
-    () => [...validFixtures, ...store.userRecords],
+    () => [...NIGERIAN_CORPUS_RECORDS, ...validFixtures, ...store.userRecords],
     [validFixtures, store.userRecords]
+  );
+  const statuteCount = useMemo(
+    () => NIGERIAN_CORPUS_RECORDS.filter((r) => r.recordType === 'legal_document').length,
+    []
+  );
+  const provisionCount = useMemo(
+    () => NIGERIAN_CORPUS_RECORDS.filter((r) => r.recordType === 'legal_provision').length,
+    []
   );
 
   useEffect(() => {
@@ -226,6 +235,8 @@ export function App() {
               corpusMeta={store.corpusMeta}
               validFixtureCount={validFixtures.length}
               userRecordCount={store.userRecords.length}
+              statuteCount={statuteCount}
+              provisionCount={provisionCount}
               recordingCount={store.recordings.length}
             />
           )}
@@ -240,6 +251,7 @@ export function App() {
           {section === 'rights' && <KnowYourRightsView onNavigate={navigate} />}
           {section === 'library' && (
             <LegalLibraryView
+              nigerianRecords={NIGERIAN_CORPUS_RECORDS}
               fixtures={validFixtures}
               userRecords={store.userRecords}
               onAddUserRecord={handleAddUserRecord}

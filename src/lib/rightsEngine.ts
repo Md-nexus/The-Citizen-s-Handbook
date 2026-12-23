@@ -207,23 +207,37 @@ export function runRightsPipeline(
     });
   }
 
-  // Search legal-data valid fixtures & user-added records
+  // Search loaded Nigerian corpus records + valid fixtures + user-added records
   const fixtureMatches = corpusRecords
-    .map((rec) => ({
-      rec,
-      score: lexicalScore(tokens, `${rec.id} ${rec.recordType} ${JSON.stringify(rec.data)}`),
-    }))
+    .map((rec) => {
+      const heading = String(rec.data.heading ?? rec.data.short_title ?? rec.data.title ?? '');
+      const identifier = String(rec.data.number ?? rec.data.source_locator ?? '');
+      const text = String(rec.data.text ?? rec.data.notes ?? rec.data.rule_statement ?? '');
+      const base = lexicalScore(tokens, `${rec.id} ${rec.recordType} ${heading} ${identifier} ${text}`);
+      const isStatutory = rec.recordType === 'legal_provision' || rec.recordType === 'legal_document';
+      const bonus =
+        !rec.isFixture && isStatutory && base > 0
+          ? 2 +
+            (matchedAction?.key === 'device_access' && /s37|s49|s50|s54/.test(rec.id) ? 3 : 0) +
+            (matchedAction?.key === 'arrest_detention' && /s35|s32|s6|s7|s15|s62|s158/.test(rec.id) ? 3 : 0) +
+            (matchedAction?.key === 'recording' && /ea-s84|s15|s17/.test(rec.id) ? 3 : 0) +
+            (matchedAction?.key === 'stop_and_search' && /s49|s50|s51|s54|s9|s10/.test(rec.id) ? 3 : 0)
+          : 0;
+      return { rec, score: base + bonus };
+    })
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)
-    .slice(0, 2);
+    .slice(0, 5);
 
   for (const { rec } of fixtureMatches) {
     const title = String(
-      rec.data.rule_title ??
-        rec.data.title ??
-        rec.data.case_name ??
-        rec.data.heading ??
-        rec.id
+      rec.data.heading
+        ? `${String(rec.data.number ?? rec.data.source_locator ?? '')} — ${String(rec.data.heading)}`
+        : rec.data.short_title ??
+            rec.data.rule_title ??
+            rec.data.title ??
+            rec.data.case_name ??
+            rec.id
     );
     authorities.push({
       id: rec.id,
@@ -231,11 +245,18 @@ export function runRightsPipeline(
       title,
       subtitle: rec.isFixture
         ? `Fictional schema fixture (${rec.recordType})`
-        : `Local dev record (${rec.recordType})`,
+        : rec.isUserAdded
+          ? `Local dev record (${rec.recordType})`
+          : `Unverified Nigerian statute record (${rec.recordType})`,
       reviewStatus: String(rec.data.review_status ?? 'unprocessed'),
       snippet: rec.isFixture
         ? 'Fictional example record — exercises JSON Schema contract, NOT Nigerian law.'
-        : String(rec.data.rule_statement ?? rec.data.text ?? rec.data.notes ?? 'Local user-imported record.'),
+        : String(
+            rec.data.text ??
+              rec.data.notes ??
+              rec.data.rule_statement ??
+              'Unverified metadata record — confirm against official gazetted text.'
+          ),
       targetSection: 'library',
       targetId: rec.id,
     });
