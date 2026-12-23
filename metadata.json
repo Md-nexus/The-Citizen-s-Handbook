@@ -1,0 +1,6 @@
+{
+  "name": "The Citizen's Handbook",
+  "description": "Phase 0 legal-data contract explorer, live JSON Schema validator, fixture graph, and governance hub for The Citizen's Handbook — an open-source, offline-first Nigerian civic-rights and legal-literacy platform.",
+  "requestFramePermissions": [],
+  "capabilities": []
+}
